@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Measurement Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header class="toolbar">
+            <div class="file-controls">
+                <label for="fileSelect">PDF File:</label>
+                <select id="fileSelect">
+                    <option value="">Select a PDF...</option>
+                </select>
+                <button id="refreshFiles">Refresh</button>
+            </div>
+            
+            <div class="scale-controls">
+                <label for="scaleInput">Scale:</label>
+                <input type="text" id="scaleInput" placeholder="e.g., 1 inch = 1 foot" value="1 inch = 1 foot">
+                <select id="presetScales">
+                    <option value="custom">Custom</option>
+                    <option value="1:12">1" = 1' (1:12)</option>
+                    <option value="1:24">1/2" = 1' (1:24)</option>
+                    <option value="1:48">1/4" = 1' (1:48)</option>
+                    <option value="1:96">1/8" = 1' (1:96)</option>
+                </select>
+                <button id="applyScale">Apply</button>
+            </div>
+            
+            <div class="tool-controls">
+                <button id="clearMeasurements">Clear All</button>
+                <button id="toggleMeasure" class="active">Measure Mode</button>
+            </div>
+        </header>
+        
+        <div class="main-container">
+            <div class="pdf-viewer">
+                <div class="canvas-container">
+                    <canvas id="pdfCanvas"></canvas>
+                    <canvas id="measureCanvas"></canvas>
+                </div>
+                
+                <div class="page-controls">
+                    <button id="prevPage">Previous</button>
+                    <span id="pageInfo">Page: <span id="pageNum">0</span> / <span id="pageCount">0</span></span>
+                    <button id="nextPage">Next</button>
+                    <div class="zoom-controls">
+                        <button id="zoomOut">-</button>
+                        <span id="zoomLevel">100%</span>
+                        <button id="zoomIn">+</button>
+                        <button id="fitPage">Fit</button>
+                    </div>
+                </div>
+            </div>
+            
+            <aside class="measurements-panel">
+                <h3>Measurements</h3>
+                <div class="current-scale">
+                    Current Scale: <span id="currentScaleDisplay">1" = 1'</span>
+                </div>
+                <ul id="measurementsList"></ul>
+                <div class="panel-controls">
+                    <button id="exportMeasurements">Export</button>
+                </div>
+            </aside>
+        </div>
+        
+        <div id="distanceTooltip" class="distance-tooltip"></div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

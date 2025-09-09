@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.toolbar {
+    background: #2c3e50;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.toolbar label {
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.toolbar input[type="text"] {
+    padding: 5px 10px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background: white;
+    width: 200px;
+}
+
+.toolbar select {
+    padding: 5px 10px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+.toolbar button {
+    padding: 6px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.toolbar button:hover {
+    background: #2980b9;
+}
+
+.toolbar button.active {
+    background: #27ae60;
+}
+
+.file-controls,
+.scale-controls,
+.tool-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.pdf-viewer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ecf0f1;
+    position: relative;
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#pdfCanvas,
+#measureCanvas {
+    position: absolute;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;
+}
+
+#measureCanvas {
+    cursor: crosshair;
+    z-index: 10;
+}
+
+.page-controls {
+    background: white;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.page-controls button {
+    padding: 5px 15px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.page-controls button:hover {
+    background: #2980b9;
+}
+
+.page-controls button:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+#pageInfo {
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid #ddd;
+}
+
+.zoom-controls button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#zoomLevel {
+    font-size: 14px;
+    color: #2c3e50;
+    width: 50px;
+    text-align: center;
+}
+
+.measurements-panel {
+    width: 300px;
+    background: white;
+    border-left: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.measurements-panel h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.current-scale {
+    background: #ecf0f1;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #34495e;
+}
+
+.current-scale span {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+#measurementsList {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+#measurementsList li {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+#measurementsList li button {
+    padding: 4px 10px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#measurementsList li button:hover {
+    background: #c0392b;
+}
+
+.panel-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.panel-controls button {
+    flex: 1;
+    padding: 8px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.panel-controls button:hover {
+    background: #229954;
+}
+
+.distance-tooltip {
+    position: fixed;
+    background: rgba(44, 62, 80, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1000;
+    display: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .measurements-panel {
+        width: 250px;
+    }
+}
